@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f9e6ec">
+  <title>A Little Piece of Our Story ♡</title>
+  <meta name="description" content="A personal New Year digital scrapbook, photo album, video memories, and handwritten letter for a good soul.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-locked">
+  <!-- Subtle grain & dreamy ambient layers -->
+  <div class="paper-grain" aria-hidden="true"></div>
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <div id="floating-hearts-layer" class="floating-hearts-layer" aria-hidden="true"></div>
+  <div id="butterflies-layer" class="butterflies-layer" aria-hidden="true">
+    <div class="butterfly butterfly-1" aria-hidden="true">
+      <svg viewBox="0 0 48 36" fill="none">
+        <path class="wing wing-l" d="M23 18 C14 4, 2 6, 4 17 C6 24, 15 24, 23 18 Z" fill="#f6c5d4" opacity="0.88"/>
+        <path class="wing wing-l" d="M23 19 C15 22, 8 28, 12 32 C16 35, 22 27, 23 19 Z" fill="#e5d7f5" opacity="0.88"/>
+        <path class="wing wing-r" d="M25 18 C34 4, 46 6, 44 17 C42 24, 33 24, 25 18 Z" fill="#f6c5d4" opacity="0.88"/>
+        <path class="wing wing-r" d="M25 19 C33 22, 40 28, 36 32 C32 35, 26 27, 25 19 Z" fill="#e5d7f5" opacity="0.88"/>
+        <ellipse cx="24" cy="19" rx="1.6" ry="7" fill="#7c5d66"/>
+        <path d="M23 13 C20 8, 17 7, 16 8 M25 13 C28 8, 31 7, 32 8" stroke="#7c5d66" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="butterfly butterfly-2" aria-hidden="true">
+      <svg viewBox="0 0 48 36" fill="none">
+        <path class="wing wing-l" d="M23 18 C14 4, 2 6, 4 17 C6 24, 15 24, 23 18 Z" fill="#d3e7f8" opacity="0.86"/>
+        <path class="wing wing-l" d="M23 19 C15 22, 8 28, 12 32 C16 35, 22 27, 23 19 Z" fill="#fce1cf" opacity="0.86"/>
+        <path class="wing wing-r" d="M25 18 C34 4, 46 6, 44 17 C42 24, 33 24, 25 18 Z" fill="#d3e7f8" opacity="0.86"/>
+        <path class="wing wing-r" d="M25 19 C33 22, 40 28, 36 32 C32 35, 26 27, 25 19 Z" fill="#fce1cf" opacity="0.86"/>
+        <ellipse cx="24" cy="19" rx="1.6" ry="7" fill="#7c5d66"/>
+        <path d="M23 13 C20 8, 17 7, 16 8 M25 13 C28 8, 31 7, 32 8" stroke="#7c5d66" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Minimal Top Sound Toggle (Preview Only — No Edit Mode) -->
+  <header class="top-controls" aria-label="Sound toggle">
+    <button type="button" id="sound-toggle-top" class="icon-pill" aria-label="Mute or unmute sound" title="Toggle sound">
+      <span class="sound-icon-on" aria-hidden="true">♪</span>
+      <span class="sound-icon-off" aria-hidden="true" hidden>✕</span>
+    </button>
+  </header>
+
+  <!-- Chapter Progress Dots (desktop) -->
+  <nav id="chapter-nav" class="chapter-nav" aria-label="Story chapters">
+    <a href="#welcome-section" data-section="welcome-section" title="Welcome"><span>Welcome</span></a>
+    <a href="#chapter-1" data-section="chapter-1" title="How it all started"><span>Beginning</span></a>
+    <a href="#memories-section" data-section="memories-section" title="Us"><span>Us ♡</span></a>
+    <a href="#memories-reel-section" data-section="memories-reel-section" title="Memories & Videos"><span>Memories</span></a>
+    <a href="#chapter-3" data-section="chapter-3" title="Reminds me of you"><span>You ♡</span></a>
+    <a href="#chapter-5" data-section="chapter-5" title="My letter"><span>Letter</span></a>
+    <a href="#open-when-section" data-section="open-when-section" title="Open when..."><span>Open When</span></a>
+    <a href="#finale-section" data-section="finale-section" title="New Year"><span>Finale</span></a>
+  </nav>
+
+  <!-- =========================================================
+       SCENE 0: FLOWER BOUQUET & THE MAGIC ENVELOPE OPENING
+  ========================================================== -->
+  <section id="opening-screen" class="opening-screen" aria-label="Opening bouquet and magic envelope">
+    <div class="opening-decor" aria-hidden="true">
+      <span class="twinkle twinkle-1">✦</span>
+      <span class="twinkle twinkle-2">✧</span>
+      <span class="twinkle twinkle-3">♡</span>
+      <span class="twinkle twinkle-4">✦</span>
+      <span class="twinkle twinkle-5">✿</span>
+      <span class="twinkle twinkle-6">♡</span>
+      <span class="twinkle twinkle-7">✧</span>
+      <span class="twinkle twinkle-8">❀</span>
+      <span class="corner-flower cf-tl"></span>
+      <span class="corner-flower cf-tr"></span>
+      <span class="corner-flower cf-bl"></span>
+      <span class="corner-flower cf-br"></span>
+      <!-- Soft drifting petals -->
+      <span class="petal-drift pd-1"></span>
+      <span class="petal-drift pd-2"></span>
+      <span class="petal-drift pd-3"></span>
+      <span class="petal-drift pd-4"></span>
+      <span class="petal-drift pd-5"></span>
+      <span class="petal-drift pd-6"></span>
+    </div>
+
+    <div class="opening-content">
+      <p class="opening-kicker">Special Delivery • Flowers &amp; A Letter For You</p>
+      <h1 class="opening-title">A little something for you ♡</h1>
+
+      <div class="opening-gift-stage">
+        <!-- Dreamy Flower Bouquet -->
+        <div class="opening-bouquet-wrap" aria-hidden="true">
+          <img class="opening-bouquet-img" src="assets/opening-bouquet.jpg" alt="" loading="eager">
+          <span class="bouquet-tag">flowers for you ✿</span>
+        </div>
+
+        <!-- 3D Magic Envelope -->
+        <div class="envelope-stage">
+          <div class="envelope-halo" aria-hidden="true"></div>
+          <button type="button" id="magic-envelope" class="magic-envelope" aria-label="Open the envelope">
+            <span class="env-back" aria-hidden="true"></span>
+            <span class="env-lining" aria-hidden="true"></span>
+            <span class="env-letter" id="env-letter" aria-hidden="true">
+              <span class="env-letter-tape"></span>
+              <span class="env-letter-heart">♡</span>
+              <span class="env-letter-heading">Heyyy, you!</span>
+              <span class="env-letter-line"></span>
+              <span class="env-letter-line short"></span>
+              <span class="env-letter-line"></span>
+              <span class="env-letter-line tiny"></span>
+              <span class="env-letter-sign">always yours, me</span>
+            </span>
+            <span class="env-pocket" aria-hidden="true">
+              <span class="env-flap-left"></span>
+              <span class="env-flap-right"></span>
+              <span class="env-flap-bottom"></span>
+              <span class="env-stamp">
+                <span>♡</span>
+                <small>2027</small>
+              </span>
+              <span class="env-doodle-flowers">❀ ✦</span>
+            </span>
+            <span class="env-flap-top" aria-hidden="true">
+              <span class="env-flap-top-face env-flap-outer"></span>
+              <span class="env-flap-top-face env-flap-inner"></span>
+            </span>
+            <span class="wax-seal" id="wax-seal" aria-hidden="true">
+              <span class="wax-half wax-left"></span>
+              <span class="wax-half wax-right"></span>
+              <span class="wax-heart">♥</span>
+              <span class="wax-gloss"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <p class="opening-hint" id="opening-hint">
+        <span class="hint-dot"></span>
+        <span>You've got mail! Tap the envelope to open.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN STORYTELLING EXPERIENCE
+  ========================================================== -->
+  <main id="story-world" class="story-world">
+
+    <!-- 1. WELCOME SCREEN -->
+    <section id="welcome-section" class="story-section welcome-section">
+      <div class="section-inner">
+        <div class="welcome-scrapbook-card reveal">
+          <div class="washi washi-pink washi-tl"></div>
+          <div class="washi washi-blue washi-tr"></div>
+          <div class="postage-stamp stamp-welcome" aria-hidden="true">
+            <span class="stamp-top">WITH LOVE</span>
+            <span class="stamp-icon">♡</span>
+            <span class="stamp-bot">2027</span>
+          </div>
+
+          <div class="welcome-bow" aria-hidden="true">
+            <svg viewBox="0 0 90 54" fill="none">
+              <path d="M45 27 C31 8, 8 10, 12 27 C15 38, 33 36, 45 27 Z" fill="#f7bdd0" stroke="#dc90a9" stroke-width="1.8"/>
+              <path d="M45 27 C59 8, 82 10, 78 27 C75 38, 57 36, 45 27 Z" fill="#f7bdd0" stroke="#dc90a9" stroke-width="1.8"/>
+              <path d="M40 31 C34 40, 26 48, 22 50 M50 31 C56 40, 64 48, 68 50" stroke="#dc90a9" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="45" cy="27" rx="7" ry="6" fill="#ee9bb6" stroke="#dc90a9" stroke-width="1.8"/>
+            </svg>
+          </div>
+
+          <p class="eyebrow-tag">♡ Our Little New Year Keepsake</p>
+          <h2 class="welcome-heading">Heyyy, you! ♡</h2>
+          <p class="welcome-text">
+            I made a little something for you. It's filled with our favorite photos, silly faces, random adventures, little video clips, and a few words I wanted you to have.
+          </p>
+
+          <!-- Peeking mini Polaroid fan populated from real us/ photos -->
+          <div class="welcome-polaroid-fan" id="welcome-polaroid-fan" aria-label="Preview memories"></div>
+
+          <div class="welcome-actions">
+            <button type="button" id="start-trip-btn" class="btn-cute btn-primary">
+              <span>Let's take a little trip ♡</span>
+            </button>
+          </div>
+
+          <!-- Cute interactive blooming flower surprise -->
+          <div class="bloom-widget">
+            <button type="button" id="bloom-flower-btn" class="bloom-flower-btn" aria-label="Click to make the flower bloom">
+              <svg class="bloom-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <path class="stem" d="M50 56 Q48 76 50 94" stroke="#8ab08a" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                <path class="leaf leaf-l" d="M49 77 Q34 69 30 78 Q38 85 49 79 Z" fill="#a8cca2"/>
+                <path class="leaf leaf-r" d="M51 73 Q66 65 70 74 Q62 81 51 75 Z" fill="#9bc295"/>
+                <g class="petals" transform="translate(50,42)">
+                  <ellipse class="petal p1" cx="0" cy="-16" rx="9" ry="15" fill="#f9bfd0"/>
+                  <ellipse class="petal p2" cx="0" cy="-16" rx="9" ry="15" fill="#f6d2e2" transform="rotate(60)"/>
+                  <ellipse class="petal p3" cx="0" cy="-16" rx="9" ry="15" fill="#e5d4f6" transform="rotate(120)"/>
+                  <ellipse class="petal p4" cx="0" cy="-16" rx="9" ry="15" fill="#f9bfd0" transform="rotate(180)"/>
+                  <ellipse class="petal p5" cx="0" cy="-16" rx="9" ry="15" fill="#fde0cc" transform="rotate(240)"/>
+                  <ellipse class="petal p6" cx="0" cy="-16" rx="9" ry="15" fill="#f6d2e2" transform="rotate(300)"/>
+                  <circle class="flower-center" cx="0" cy="0" r="9.5" fill="#f9db84"/>
+                  <circle cx="-2.5" cy="-1.5" r="1.2" fill="#8b6552"/>
+                  <circle cx="2.5" cy="-1.5" r="1.2" fill="#8b6552"/>
+                  <path d="M-2.5 2 Q0 4.6 2.5 2" stroke="#8b6552" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+                </g>
+              </svg>
+              <span class="bloom-label" id="bloom-label">tap to bloom ✿</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CHAPTER 1: HOW IT ALL STARTED... -->
+    <section id="chapter-1" class="story-section chapter-section chapter-1-section">
+      <div class="section-inner">
+        <div class="chapter-header reveal">
+          <h2 class="chapter-title">How it all started...</h2>
+          <p class="chapter-subtitle">Every story has a beginning, and this is a little glimpse of ours.</p>
+        </div>
+
+        <div class="ch1-spread">
+          <div class="ch1-photo-wrap ch1-duo-wrap reveal">
+            <div class="polaroid polaroid-hero">
+              <span class="washi washi-lavender washi-top-center"></span>
+              <div class="polaroid-img-wrap">
+                <img id="ch1-photo-img" src="photos/Jabwemet.jpeg" alt="When we met — serious me and smiling Shrushti" loading="lazy">
+              </div>
+              <p class="polaroid-caption">when we first met — zero smile mode vs. Shrushti ♡</p>
+              <span class="polaroid-date">real-life jab we met</span>
+            </div>
+
+            <div class="polaroid ch1-cartoon-polaroid">
+              <span class="washi washi-peach washi-top-center" style="width:74px;height:20px;"></span>
+              <div class="polaroid-img-wrap">
+                <img src="photos/moviescene.webp" alt="Jab We Met train scene" loading="lazy">
+              </div>
+              <p class="polaroid-caption">the exact Jab We Met vibe 🚂✨</p>
+            </div>
+
+            <svg class="doodle-arrow ch1-arrow" viewBox="0 0 110 56" fill="none" aria-hidden="true">
+              <path d="M8 44 C30 14, 70 8, 98 28" stroke="#c88d9d" stroke-width="2.2" stroke-dasharray="5 5" stroke-linecap="round"/>
+              <path d="M90 19 L100 29 L87 32" stroke="#c88d9d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="ch1-note-card reveal">
+            <span class="paperclip" aria-hidden="true"></span>
+            <span class="tiny-stamp" aria-hidden="true">✿</span>
+            <p class="note-kicker">a note from memory • for Shrushti</p>
+            <div class="lined-paper-text" id="ch1-message"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OUR "US" SCRAPBOOK (photos/us/) -->
+    <section id="memories-section" class="story-section scrapbook-section">
+      <div class="section-inner wide-inner">
+        <div class="chapter-header reveal">
+          <span class="chapter-ribbon ribbon-pink">Us ♡</span>
+          <h2 class="chapter-title">Just Us &amp; Our Silly Faces ♡</h2>
+          <p class="chapter-subtitle">All the goofy grins, silly poses, and cozy moments that make us, well... us.</p>
+        </div>
+
+        <div class="scrapbook-toolbar reveal">
+          <div class="layout-switcher" role="group" aria-label="Scrapbook layout">
+            <button type="button" class="layout-btn is-active" data-layout="scattered">Scattered</button>
+            <button type="button" class="layout-btn" data-layout="grid">Grid</button>
+            <button type="button" class="layout-btn" data-layout="filmstrip">Filmstrip</button>
+            <button type="button" class="layout-btn" data-layout="journal">Journal</button>
+          </div>
+        </div>
+
+        <div class="scrapbook-board-frame reveal">
+          <div class="scrapbook-board-tape" aria-hidden="true"></div>
+          <div id="scrapbook-board" class="scrapbook-board layout-scattered" aria-live="polite">
+            <!-- Populated from photos/us/ by script.js -->
+          </div>
+          <div id="sticker-layer" class="sticker-layer" aria-label="Decorative stickers">
+            <!-- Cute clickable stickers -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MEMORIES & VIDEO CLIPS (photos/memories/) -->
+    <section id="memories-reel-section" class="story-section memories-reel-section">
+      <div class="section-inner wide-inner">
+        <div class="chapter-header reveal">
+          <span class="chapter-ribbon ribbon-blue">Our Firsts • Memories</span>
+          <h2 class="chapter-title">A Bunch of First Times With You ♡</h2>
+          <p class="chapter-subtitle">The sweetest coincidence of this year? Almost every photo here is a first-time experience — and I got to live every single one of them because of you. ✨</p>
+        </div>
+
+        <!-- Photos from photos/memories/ -->
+        <div id="memories-photo-grid" class="memories-photo-grid reveal">
+          <!-- Populated from photos/memories/ images by script.js -->
+        </div>
+
+        <!-- Video Clips from photos/memories/ -->
+        <div class="video-reel-wrap reveal">
+          <div class="reel-subheading">
+            <span class="chapter-ribbon ribbon-peach">Moving Memories</span>
+            <h3>Little Video Moments 🎬</h3>
+            <p>More little moments I'm so grateful I got to catch on camera with you.</p>
+          </div>
+          <div id="memories-video-grid" class="memories-video-grid">
+            <!-- Populated from photos/memories/ MP4 videos by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THINGS THAT REMIND ME OF YOU -->
+    <section id="chapter-3" class="story-section chapter-section chapter-3-section">
+      <div class="section-inner">
+        <div class="chapter-header reveal">
+          <span class="chapter-ribbon ribbon-lavender">Little Notes ♡</span>
+          <h2 class="chapter-title">Things that remind me of you</h2>
+          <p class="chapter-subtitle">Tap each little keepsake card to flip it over ♡</p>
+        </div>
+
+        <div id="remind-cards-grid" class="remind-cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- A FEW WORDS FROM MY HEART (THE LETTER) -->
+    <section id="chapter-5" class="story-section chapter-section letter-section">
+      <div class="section-inner">
+        <div class="chapter-header reveal">
+          <span class="chapter-ribbon ribbon-pink">For You ♡</span>
+          <h2 class="chapter-title">A few words from my heart</h2>
+          <p class="chapter-subtitle">I folded this one carefully just for you.</p>
+        </div>
+
+        <div class="letter-stage reveal" id="letter-stage">
+          <div class="letter-folded-cover" id="letter-folded-cover">
+            <div class="folded-paper-stack">
+              <div class="folded-ribbon-h" aria-hidden="true"></div>
+              <div class="folded-ribbon-v" aria-hidden="true"></div>
+              <div class="folded-bow" aria-hidden="true">
+                <svg viewBox="0 0 110 64" fill="none">
+                  <path d="M55 32 C37 7, 6 10, 12 31 C16 45, 39 42, 55 32 Z" fill="#f7bdd0" stroke="#da8da6" stroke-width="2"/>
+                  <path d="M55 32 C73 7, 104 10, 98 31 C94 45, 71 42, 55 32 Z" fill="#f7bdd0" stroke="#da8da6" stroke-width="2"/>
+                  <path d="M49 36 C40 48, 30 57, 24 60 M61 36 C70 48, 80 57, 86 60" stroke="#da8da6" stroke-width="5" stroke-linecap="round"/>
+                  <ellipse cx="55" cy="32" rx="9" ry="7.5" fill="#eb95b2" stroke="#da8da6" stroke-width="2"/>
+                </svg>
+              </div>
+              <p class="folded-note-preview">For you, whenever you're ready</p>
+              <button type="button" id="read-letter-btn" class="btn-cute btn-primary">
+                <span>Read my letter ♡</span>
+              </button>
+            </div>
+          </div>
+
+          <article class="physical-letter" id="physical-letter" hidden aria-label="Handwritten letter">
+            <span class="letter-paperclip" aria-hidden="true"></span>
+            <span class="letter-flower-corner" aria-hidden="true">
+              <svg viewBox="0 0 90 90" fill="none">
+                <path d="M22 76 C34 56, 52 38, 74 22" stroke="#9eb89c" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="64" cy="28" r="7" fill="#f6bfd0" opacity="0.88"/>
+                <circle cx="72" cy="34" r="6" fill="#e4d2f4" opacity="0.88"/>
+                <circle cx="52" cy="38" r="6.5" fill="#fde0cc" opacity="0.88"/>
+                <circle cx="64" cy="28" r="2.2" fill="#f9d978"/>
+                <circle cx="40" cy="52" r="5" fill="#d4e7f7" opacity="0.88"/>
+                <circle cx="30" cy="64" r="4.5" fill="#f6bfd0" opacity="0.88"/>
+              </svg>
+            </span>
+
+            <button type="button" id="secret-star-btn" class="secret-star-btn" title="psst... a tiny secret" aria-label="Open hidden secret note">✦</button>
+
+            <div class="letter-header-row">
+              <span class="letter-date" id="letter-date">New Year's Eve</span>
+              <span class="letter-sticker-badge" aria-hidden="true">♡</span>
+            </div>
+            <h3 class="letter-heading" id="letter-heading">To Galgoto 🌻,</h3>
+            <div class="letter-body" id="letter-body"></div>
+            <div class="letter-footer" id="letter-footer">
+              <figure class="letter-keepsake-polaroid">
+                <span class="washi washi-pink washi-top-center" style="width:74px;height:20px;"></span>
+                <img src="photos/letter%202.jpeg" alt="Jab We Met — bringing that smile back just like the movie" loading="lazy">
+                <figcaption>bringing that smile back, just like the movie ♡</figcaption>
+              </figure>
+              <p class="letter-sign-text" id="letter-sign-text">With all my love,</p>
+              <p class="letter-signature" id="letter-signature">Someone Who Cares ♡</p>
+              <p class="letter-ps" id="letter-ps"></p>
+            </div>
+
+            <div class="letter-controls">
+              <button type="button" id="letter-skip-btn" class="mini-ghost-btn" hidden>Show full letter</button>
+              <button type="button" id="letter-replay-btn" class="mini-ghost-btn">↻ Replay writing</button>
+              <button type="button" id="letter-fold-btn" class="mini-ghost-btn">Fold back up</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. OPEN WHEN... LITTLE ENVELOPES -->
+    <section id="open-when-section" class="story-section open-when-section">
+      <div class="section-inner">
+        <div class="chapter-header reveal">
+          <span class="chapter-ribbon ribbon-blue">Open When...</span>
+          <h2 class="chapter-title">Little letters for different days ♡</h2>
+          <p class="chapter-subtitle">Tap whichever envelope matches your heart today — a tiny note is waiting inside.</p>
+        </div>
+
+        <div id="open-when-grid" class="open-when-grid"></div>
+      </div>
+    </section>
+
+    <!-- 10. FINAL NEW YEAR EXPERIENCE -->
+    <section id="finale-section" class="story-section finale-section">
+      <div class="finale-sparkles" aria-hidden="true">
+        <span>✦</span><span>✧</span><span>♡</span><span>❀</span><span>✦</span><span>✧</span><span>♡</span>
+      </div>
+      <div class="section-inner">
+        <div class="finale-card reveal">
+          <div class="year-badge">2026 → 2027</div>
+          <h2 class="finale-title">And that's a little piece of our story. ♡</h2>
+          <p class="finale-subtitle">Life has no rewind, so I would like to enjoy, live, and experience more new things with you. ♡</p>
+
+          <div class="finale-photo-fan" id="finale-photo-fan" aria-label="Favorite memories fan"></div>
+
+          <p class="finale-closing">Happy New Year, my favorite human. Thank you for being you. ♡</p>
+
+          <div class="finale-actions">
+            <button type="button" id="one-more-thing-btn" class="btn-cute btn-peach">
+              <span>One more thing... ✨</span>
+            </button>
+            <button type="button" id="replay-all-btn" class="btn-cute btn-primary">
+              <span>Read it all over again ♡</span>
+            </button>
+          </div>
+        </div>
+        <footer class="tiny-footer">
+          <span>made with lots of hearts &amp; warm memories ♡</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       CUTE PERSISTENT COMPANIONS: MUSIC PLAYER & TEDDY BEAR
+  ========================================================== -->
+  <div id="music-player" class="music-player is-collapsed" aria-label="Background music player">
+    <button type="button" id="music-expand-btn" class="music-toggle-orb" aria-label="Toggle music player" title="Music player">
+      <span class="vinyl-disc" aria-hidden="true">♪</span>
+    </button>
+    <div class="music-panel">
+      <div class="music-meta">
+        <span class="music-label">NOW PLAYING</span>
+        <span class="music-track">Music Box Lullaby</span>
+      </div>
+      <div class="music-buttons">
+        <button type="button" id="music-play-btn" class="music-ctrl-btn" aria-label="Play or pause music">▶</button>
+        <input type="range" id="music-volume" class="music-volume" min="0" max="1" step="0.05" value="0.45" aria-label="Volume">
+        <button type="button" id="music-mute-btn" class="music-ctrl-btn" aria-label="Mute audio">🔊</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="teddy-companion" class="teddy-companion">
+    <div id="teddy-bubble" class="teddy-bubble" role="status" aria-live="polite" hidden>
+      <p id="teddy-bubble-text">Sending you the biggest bear hug! ♡</p>
+    </div>
+    <button type="button" id="teddy-btn" class="teddy-btn" aria-label="Click teddy bear for a sweet message" title="Tap me for a hug!">
+      <svg viewBox="0 0 88 94" fill="none" aria-hidden="true">
+        <circle cx="24" cy="23" r="12" fill="#d9b492" stroke="#a67c5c" stroke-width="2"/>
+        <circle cx="24" cy="23" r="6.5" fill="#f3d6c4"/>
+        <circle cx="64" cy="23" r="12" fill="#d9b492" stroke="#a67c5c" stroke-width="2"/>
+        <circle cx="64" cy="23" r="6.5" fill="#f3d6c4"/>
+        <ellipse cx="44" cy="72" rx="22" ry="18" fill="#dfb998" stroke="#a67c5c" stroke-width="2"/>
+        <ellipse cx="44" cy="73" rx="13" ry="11" fill="#f6e4d5"/>
+        <path d="M44 69 C44 65 37 64 37 70 C37 74.5 44 79 44 79 C44 79 51 74.5 51 70 C51 64 44 65 44 69 Z" fill="#f295ae"/>
+        <ellipse cx="22" cy="68" rx="7" ry="10" transform="rotate(20 22 68)" fill="#d9b492" stroke="#a67c5c" stroke-width="2"/>
+        <ellipse cx="66" cy="68" rx="7" ry="10" transform="rotate(-20 66 68)" fill="#d9b492" stroke="#a67c5c" stroke-width="2"/>
+        <ellipse cx="44" cy="40" rx="24" ry="21" fill="#e2be9e" stroke="#a67c5c" stroke-width="2"/>
+        <ellipse cx="44" cy="47" rx="10" ry="7.5" fill="#f7e7da"/>
+        <ellipse cx="44" cy="44" rx="3.8" ry="2.6" fill="#705144"/>
+        <path d="M44 46.6 L44 49.5 M40 49.5 Q44 53 48 49.5" stroke="#705144" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        <circle cx="34" cy="38" r="2.7" fill="#523c34"/>
+        <circle cx="33.1" cy="37" r="0.9" fill="#fff"/>
+        <circle cx="54" cy="38" r="2.7" fill="#523c34"/>
+        <circle cx="53.1" cy="37" r="0.9" fill="#fff"/>
+        <ellipse cx="28" cy="45" rx="4.5" ry="2.6" fill="#f7a8b9" opacity="0.65"/>
+        <ellipse cx="60" cy="45" rx="4.5" ry="2.6" fill="#f7a8b9" opacity="0.65"/>
+        <path d="M44 59 C38 55 34 57 36 62 C38 64 42 62 44 59 Z" fill="#f6bfd0" stroke="#ce7d96" stroke-width="1.2"/>
+        <path d="M44 59 C50 55 54 57 52 62 C50 64 46 62 44 59 Z" fill="#f6bfd0" stroke="#ce7d96" stroke-width="1.2"/>
+        <circle cx="44" cy="59.5" r="2.2" fill="#e98fa9"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MODALS
+  ========================================================== -->
+  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <div class="lightbox-dialog">
+      <button type="button" class="modal-close-btn" id="lightbox-close" aria-label="Close photo">×</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+      <figure class="lightbox-polaroid">
+        <span class="washi washi-pink washi-top-center"></span>
+        <img id="lightbox-img" src="" alt="">
+        <figcaption class="lightbox-meta">
+          <div class="lightbox-caption-row">
+            <p id="lightbox-caption" class="lightbox-caption"></p>
+            <button type="button" id="lightbox-heart-btn" class="lightbox-heart-btn" aria-label="Love this photo">
+              <span>♡</span>
+              <span id="lightbox-likes">0</span>
+            </button>
+          </div>
+          <p id="lightbox-date" class="lightbox-date"></p>
+          <p id="lightbox-note" class="lightbox-note"></p>
+        </figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">›</button>
+      <div class="lightbox-mobile-nav">
+        <button type="button" class="mini-ghost-btn" id="lightbox-prev-m">‹ Prev</button>
+        <button type="button" class="mini-ghost-btn" id="lightbox-next-m">Next ›</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="openwhen-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Open when letter" hidden>
+    <div class="letter-modal-card">
+      <button type="button" class="modal-close-btn" id="openwhen-close" aria-label="Close letter">×</button>
+      <div class="mini-letter-sticker" id="openwhen-modal-sticker">♡</div>
+      <p class="mini-letter-kicker">open when...</p>
+      <h3 class="mini-letter-title" id="openwhen-modal-title"></h3>
+      <div class="mini-letter-body" id="openwhen-modal-body"></div>
+      <p class="mini-letter-sign" id="openwhen-modal-sign">— always here for you ♡</p>
+    </div>
+  </div>
+
+  <div id="surprise-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Special note" hidden>
+    <div class="surprise-modal-card">
+      <span class="washi washi-lavender washi-top-center"></span>
+      <button type="button" class="modal-close-btn" id="surprise-close" aria-label="Close note">×</button>
+      <div class="surprise-emoji" id="surprise-emoji">✨</div>
+      <h3 class="surprise-title" id="surprise-title">A little note for you</h3>
+      <div class="surprise-body" id="surprise-body"></div>
+      <button type="button" id="surprise-another-btn" class="btn-cute btn-pastel" hidden>Pull another note ✨</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
